@@ -493,6 +493,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 <small>[🔼 Back to top](#toc)</small>
 
 * (ISTQB) [Certified Tester AI Testing (CT-AI)](https://www.istqb.org/certifications/certified-tester-ai-testing-ct-ai/)
+  * (Study resource) [QA-ace](https://qa-ace.com/en) — Preparation guide and mock exam simulator for ISTQB AI Testing.
 * (USAII) [Certified AI Scientist (CAIS)](https://www.usaii.org/artificial-intelligence-certifications/certified-artificial-intelligence-scientist)
 
 ## <a id="conferences"></a>🎤 Conferences
