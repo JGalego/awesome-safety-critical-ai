@@ -448,6 +448,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (Standard Compute, 2026) [EN 18286, the first EU AI Act harmonised standard, explained](https://standardcompute.com/eu-ai-act-harmonised-standard-en-18286)
 * (Susana Cox, 2025) [We Need To Talk About Real Engineering](https://disesdi.substack.com/p/we-need-to-talk-about-real-engineering)
 * (Taranis, 2025) [Datacenters in space are a terrible, horrible, no good idea](https://taranis.ie/datacenters-in-space-are-a-terrible-horrible-no-good-idea/)
+* (The AI Consultancy, 2026) [Australian Privacy Act APP 1.7-1.9 Automated Decision-Making (ADM) Disclosure Checker & 44-Policy Study](https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/)
 * (think AI, 2024) [Artificial Intelligence in Safety-Critical Systems](https://medium.com/think-ai/ai-in-safety-critical-systems-6b778f26c965)
 * (Thinking Machines, 2025) [Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)
 * (VentureBeat, 2019) [Why do 87% of data science projects never make it into production?](https://venturebeat.com/ai/why-do-87-of-data-science-projects-never-make-it-into-production/)
