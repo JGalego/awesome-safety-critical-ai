@@ -693,6 +693,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 
 * [`confident-ai/deepeval`](https://github.com/confident-ai/deepeval): a simple-to-use, open-source LLM evaluation framework, for evaluating and testing LLM systems
 * [`future-agi/ai-evaluation`](https://github.com/future-agi/ai-evaluation): an open-source LLM evaluation framework with 50+ metrics, LLM-as-Judge augmentation, and guardrail scanners (jailbreak, PII, prompt-injection); AutoEval pipelines with CI/CD support
+* [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark): an open-source architectural benchmark, CC0 synthetic GxP fixture suite, and zero-dependency scoring harness for evaluating AI agents in regulated pharmaceutical and medical-device workflows (21 CFR Part 11, FDA QMSR/CSA, EU GMP Annex 11 & 22)
 * [`RobustBench/robustbench`](https://github.com/RobustBench/robustbench): a standardized adversarial robustness benchmark
 * [`trust-ai/SafeBench`](https://github.com/trust-ai/SafeBench): a benchmark for evaluating Autonomous Vehicles in safety-critical scenarios
 
