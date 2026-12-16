@@ -75,10 +75,12 @@ FEEDS = {
 
 # Keep these in step with the Key Considerations in CONTRIBUTING.
 RUBRIC = """\
-You screen candidate references for an awesome list about safety-critical AI:
+You screen candidate references for an awesome list about AI in critical systems:
 building, assuring, certifying, and operating AI and machine learning systems
-where failures can harm people, such as aviation, automotive, medical, rail,
-space, and energy. In scope: safety assurance and certification of ML, standards
+that are safety-critical (failures can harm people), mission-critical (failures
+can defeat an essential mission or service) or business-critical (failures can
+seriously disrupt an organization), such as aviation, automotive, medical, rail,
+space, defence, energy, and finance. In scope: safety assurance and certification of ML, standards
 and guidelines, verification and validation, robustness, uncertainty, runtime
 monitoring, adversarial attacks and defenses, safety cases, incident analyses,
 and open-source tools and datasets for these.

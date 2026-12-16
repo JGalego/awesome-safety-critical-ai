@@ -284,9 +284,10 @@ def load_page(url: str, token: str) -> Page:
 # The model
 
 SCOPE = (
-    "You help maintain an awesome list about safety-critical AI: building, assuring, certifying, and operating "
-    "AI and machine learning systems where failures can harm people, such as aviation, automotive, medical, rail, "
-    "space, and energy. You will be given the text of one web page. Decide whether it belongs and, if so, "
+    "You help maintain an awesome list about AI in critical systems: building, assuring, certifying, and operating "
+    "AI and machine learning systems that are safety-critical (failures can harm people), mission-critical (failures "
+    "can defeat an essential mission or service) or business-critical (failures can seriously disrupt an organization), "
+    "such as aviation, automotive, medical, rail, space, defence, energy, and finance. You will be given the text of one web page. Decide whether it belongs and, if so, "
     "fill in its entry.\n\n"
     "Set fits=false, with a one-sentence reason, if the page is marketing, a product announcement, funding news, "
     "filler, a listicle, padded writing with bizspeak, general AI ethics or hype with no engineering substance, or "
@@ -378,7 +379,7 @@ def draft(readme: str, page: Page, answer: dict, known: set[str]) -> Result:
     evidence = " ".join(str(answer.get("evidence") or "").split())
     if len(evidence) < 20 or " ".join(evidence.casefold().split()) not in " ".join(page.text.casefold().split()):
         result.problems.append(
-            "The model gave no quote from the page showing it is about safety-critical AI, or the quote is not on the page."
+            "The model gave no quote from the page showing it is about AI in critical systems, or the quote is not on the page."
         )
         return result
 
