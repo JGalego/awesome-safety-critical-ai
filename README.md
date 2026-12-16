@@ -30,6 +30,7 @@ This isn't just another (awesome) list. It's a call to action!
 * [👩‍🏫 Courses](#courses)
 * [📙 Guidelines](#guidelines)
 * [🤝 Initiatives](#initiatives)
+* [⚖️ Legislation](#legislation)
 * [💡 Patents](#patents)
 * [📋 Reports](#reports)
 * [🛣️ Roadmaps](#roadmaps)
@@ -560,7 +561,6 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (DIU) [Reponsible AI Guidelines](https://www.diu.mil/responsible-ai-guidelines)
 * (ESA) [ECSS-E-HB-40-02A – Machine learning handbook](https://ecss.nl/home/ecss-e-hb-40-02a-15-november-2024/)
 * (European Commission) [Ethics guidelines for trustworthy AI](https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai)
-* (European Union) [The EU AI Act](https://artificialintelligenceact.eu/)
 * (FDA) [Good Machine Learning Practice for Medical Device Development: Guiding Principles](https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles)
 * (Google) [AI Principles](https://ai.google/responsibility/principles/)
 * (Google) [SAIF // Secure AI Framework: A practitioner's guide to navigating AI security](https://saif.google/)
@@ -597,6 +597,86 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [Future of Life Institute](https://futureoflife.org/)
 * [Responsible AI Institute](https://www.responsible.ai/)
 * [WASP WARA Public Safety](https://wasp-sweden.org/industrial-cooperation/research-arenas/wara-ps-public-safety/)
+
+## <a id="legislation"></a>⚖️ Legislation
+
+<small>[🔼 Back to top](#toc)</small>
+
+> Covers safety-, mission- and business-critical systems. Entries tagged `Proposal` are not law yet, and entries tagged `Non-binding` create no legal obligations.
+
+### General
+
+* (California, 2025) [SB 53: Transparency in Frontier Artificial Intelligence Act](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53): safety frameworks and critical incident reporting for frontier model developers
+* (Colorado, 2026) [SB 26-189: Automated Decision-Making Technology](https://leg.colorado.gov/bills/sb26-189): rules for automated systems used in consequential decisions, replacing the 2024 Colorado AI Act from January 2027
+* (European Union, 2024) [Artificial Intelligence Act (2024/1689)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj): harmonised, risk-based rules for AI, including requirements for high-risk systems
+* (European Union, 2024) [Cyber Resilience Act (2024/2847)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj): cybersecurity requirements for products with digital elements
+* (European Union, 2026) [Digital Omnibus on AI (2026/1744)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj): amends the AI Act, moving high-risk obligations to December 2027 (Annex III) and August 2028 (AI in regulated products)
+* (European Union, 2023) [Machinery Regulation (2023/1230)](https://eur-lex.europa.eu/eli/reg/2023/1230/oj): health and safety requirements for machinery, including safety functions based on machine learning
+* (European Union, 2024) [Product Liability Directive (2024/2853)](https://eur-lex.europa.eu/eli/dir/2024/2853/oj): no-fault liability for defective products, explicitly covering software and AI systems
+* (Italy, 2025) [Legge 23 settembre 2025, n. 132](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132): national AI law with sector-specific rules, including for healthcare (in Italian)
+* (Japan, 2025) [Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology](https://www.japaneselawtranslation.go.jp/en/laws/view/5066): framework for national AI policy, including measures against misuse <sup>[1](#legislation-note-1)</sup>
+* (New York, 2026) [Responsible AI Safety and Education (RAISE) Act](https://www.nysenate.gov/legislation/bills/2025/S8828): safety frameworks and incident reporting for frontier model developers, effective January 2027
+* (South Korea, 2025) [Framework Act on the Development of Artificial Intelligence and the Creation of a Foundation for Trust](https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499): the AI Basic Act, with safety obligations for high-impact AI <sup>[3](#legislation-note-3)</sup>
+* (Taiwan, 2026) [Artificial Intelligence Basic Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=H0160093): principles for AI governance and a mandate to adapt sectoral laws <sup>[1](#legislation-note-1)</sup>
+
+### Automotive
+
+* (California) [Vehicle Code §38750](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38750): conditions for testing and deploying autonomous vehicles on public roads
+* (European Union, 2022) [Automated Driving Systems Implementing Regulation (2022/1426)](https://eur-lex.europa.eu/eli/reg_impl/2022/1426/oj): type-approval of the automated driving system of fully automated vehicles
+* (European Union, 2019) [General Safety Regulation (2019/2144)](https://eur-lex.europa.eu/eli/reg/2019/2144/oj): type-approval requirements for motor vehicle safety, including driver assistance and automated vehicles
+* (Germany, 2021) [Straßenverkehrsgesetz, §1d ff.](https://www.gesetze-im-internet.de/stvg/__1d.html): permits and regulates autonomous vehicles in defined operating areas (in German)
+* (Singapore, 2017) [Road Traffic (Autonomous Motor Vehicles) Rules](https://sso.agc.gov.sg/SL/RTA1961-S464-2017): authorisation of autonomous vehicle trials and use on public roads
+* (United Kingdom, 2024) [Automated Vehicles Act 2024](https://www.legislation.gov.uk/ukpga/2024/10/contents): authorisation, operation and legal responsibility for self-driving vehicles
+* (United Nations, 2026) [UN Regulation on Automated Driving Systems](https://unece.org/sustainable-development/press/unece-adopts-first-ever-global-rules-allowing-fully-autonomous): safety case, safety management and in-service monitoring requirements for automated driving systems <sup>[2](#legislation-note-2)</sup>
+
+### Aviation
+
+* (European Union, 2018) [EASA Basic Regulation (2018/1139)](https://eur-lex.europa.eu/eli/reg/2018/1139/oj): common rules for civil aviation safety, amended in 2026 to account for AI
+* (European Union, 2019) [Unmanned Aircraft Operations Regulation (2019/947)](https://eur-lex.europa.eu/eli/reg_impl/2019/947/oj): risk-based rules for drone operations
+
+### Defence
+
+* (United States, 2024) `Non-binding` [National Defense Authorization Act for Fiscal Year 2025, Sec. 1638](https://www.govinfo.gov/content/pkg/PLAW-118publ159/html/PLAW-118publ159.htm): position of Congress on the use of AI to support strategic deterrence <sup>[4](#legislation-note-4)</sup>
+
+### Energy & Infrastructure
+
+* (European Union, 2022) [Critical Entities Resilience Directive (2022/2557)](https://eur-lex.europa.eu/eli/dir/2022/2557/oj): resilience obligations for providers of essential services
+* (European Union, 2024) [Network Code on Cybersecurity for Electricity (2024/1366)](https://eur-lex.europa.eu/eli/reg_del/2024/1366/oj): cybersecurity rules for cross-border electricity flows
+* (European Union, 2022) [NIS2 Directive (2022/2555)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj): cybersecurity risk management and incident reporting for essential and important entities
+* (European Union, 2009) [Nuclear Safety Directive (2009/71/Euratom)](https://eur-lex.europa.eu/eli/dir/2009/71/oj): framework for the safety of nuclear installations
+
+### Finance
+
+* (European Union, 2022) [Digital Operational Resilience Act (2022/2554)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj): ICT risk management, incident reporting and resilience testing for financial entities
+
+### Maritime
+
+* (IMO, 2026) `Non-binding` [International Code of Safety for Maritime Autonomous Surface Ships (MASS Code)](https://www.imo.org/en/mediacentre/meetingsummaries/pages/temporary-msc-111.aspx): safety code for autonomous and remotely operated ships <sup>[6](#legislation-note-6)</sup>
+
+### Medical
+
+* (European Union, 2017) [In Vitro Diagnostic Medical Devices Regulation (2017/746)](https://eur-lex.europa.eu/eli/reg/2017/746/oj): applies to AI-based diagnostic software, which the AI Act classes as high-risk when a notified body assessment is required
+* (European Union, 2017) [Medical Device Regulation (2017/745)](https://eur-lex.europa.eu/eli/reg/2017/745/oj): applies to AI-based medical device software, which the AI Act classes as high-risk when a notified body assessment is required
+* (United States, 2022) [21 U.S.C. §360e-4: Predetermined change control plans for devices](https://www.law.cornell.edu/uscode/text/21/360e-4): lets manufacturers make pre-authorised changes to approved devices, including AI models, without a new submission <sup>[5](#legislation-note-5)</sup>
+
+### Rail
+
+* (European Union, 2013) [Common Safety Method for Risk Evaluation and Assessment (402/2013)](https://eur-lex.europa.eu/eli/reg_impl/2013/402/oj): how significant changes to a railway system, including new technology, are risk-assessed
+* (European Union, 2016) [Railway Safety Directive (2016/798)](https://eur-lex.europa.eu/eli/dir/2016/798/oj): safety management and certification requirements for railways
+
+### Space
+
+* (European Union, 2025) `Proposal` [EU Space Act](https://defence-industry-space.ec.europa.eu/eu-space-act_en): proposed rules on the safety, resilience and sustainability of space activities <sup>[7](#legislation-note-7)</sup>
+
+#### Notes
+
+1. <a id="legislation-note-1"></a>Promotional or framework law: sets policy and principles, with no penalties for non-compliance.
+2. <a id="legislation-note-2"></a>Links to the UNECE announcement. The regulation applies only in countries that are party to the 1958 Agreement and choose to apply it.
+3. <a id="legislation-note-3"></a>Links to an English translation with no legal force. The Korean text is authoritative.
+4. <a id="legislation-note-4"></a>A "sense of Congress" provision, which is not legally binding.
+5. <a id="legislation-note-5"></a>Links to Cornell LII's copy of the U.S. Code, which is not an official publication.
+6. <a id="legislation-note-6"></a>In effect since July 2026 on a voluntary basis. A mandatory version is still being developed.
+7. <a id="legislation-note-7"></a>Proposed by the European Commission in June 2025 and still under negotiation as of December 2026.
 
 ## <a id="patents"></a>💡 Patents
 
