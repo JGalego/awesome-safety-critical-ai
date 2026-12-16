@@ -51,6 +51,7 @@ from scout import (
 MAX_WORDS = 30
 MIN_STARS = 100
 MAX_IDLE_DAYS = 183
+MIN_AGE_DAYS = 183
 BANNED = (
     "blazing", "best", "revolutionary", "game-changing", "groundbreaking", "cutting-edge",
     "seamless", "powerful", "world-class", "unlock", "leverage", "next-generation", "state-of-the-art",
@@ -253,6 +254,9 @@ def load_page(url: str, token: str) -> Page:
             problems.append(f"The repository has {stars} stars; tools need at least {MIN_STARS}.")
         if repo.get("archived"):
             problems.append("The repository is archived.")
+        created = repo.get("created_at", "")
+        if created and datetime.fromisoformat(created.replace("Z", "+00:00")) > datetime.now(timezone.utc) - timedelta(days=MIN_AGE_DAYS):
+            problems.append("The repository is less than 6 months old.")
         pushed = repo.get("pushed_at", "")
         if pushed and datetime.fromisoformat(pushed.replace("Z", "+00:00")) < datetime.now(timezone.utc) - timedelta(days=MAX_IDLE_DAYS):
             problems.append("The repository has had no pushes in the last 6 months.")
@@ -429,7 +433,7 @@ def draft(readme: str, page: Page, answer: dict, known: set[str]) -> Result:
 
 def pr_body(result: Result, page: Page, issue: str, answer: dict) -> str:
     checks = {
-        TOOLS: f"the URL resolves and is not listed, the repository has at least {MIN_STARS} stars, is not archived and "
+        TOOLS: f"the URL resolves and is not listed, the repository has at least {MIN_STARS} stars, is at least six months old, is not archived and "
                "has been pushed to within six months, the description follows the tools style, every number appears "
                "in the fetched source",
         ARTICLES: "the URL resolves and is not listed, and the title and authors come from the arXiv record",

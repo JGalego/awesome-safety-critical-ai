@@ -12,18 +12,25 @@ When proposing a new reference or section, please keep the following in mind:
 * This list is meant to highlight notable references and tools, not to be an exhaustive directory.
 * Ensure that all contributions are listed in alphabetical order within their respective sections.
 * Before adding a new section, please open an issue for discussion.
+* Propose one entry per pull request, so each can be accepted or declined on its own.
+* We don't list paid products or lead-generation pages. Books, standards, certifications and conferences from established publishers and organizations are fine.
 
-**Tools/Frameworks**
-* Tools should have a minimum of 100 stars on GitHub.
+**Self-promotion**
+* Submitting your own work is welcome, but you must disclose any affiliation with it (author, maintainer, employee, contractor, &c.). Undisclosed self-promotion will be closed.
+* Self-submissions need independent evidence that the work is notable, such as a citation, real-world use or coverage by someone unconnected to you. Link to it in the pull request. Listings in other awesome lists or directories don't count.
+
+**GitHub repositories** (in any section, not just Tools)
+* Repositories should have a minimum of 100 stars and be at least 6 months old.
+* Repositories should not be archived and must have been actively maintained within the last 6 months.
 * Tools should not be listed in more than one section.
-* Tools should not be archived and must have been actively maintained within the last 6 months.
 
 ## Automation 🤖
 
-Two workflows help the maintainers. Neither changes the list on its own.
+A few workflows help the maintainers. None of them changes the list on its own.
 
 * **Scout** runs every Monday. It collects recent papers, repositories and blog posts, drops anything already listed, screens out filler, marketing and out-of-scope items with a Gemini model, and opens one issue labelled `scout` for the maintainers to triage.
 * **Draft** runs when a maintainer comments `/draft <url>` on a scout issue. It drafts one entry (an article from arXiv, a tool from GitHub, or a blog post), checks it against the rules above, and opens a pull request with only that line added, or comments with the reason it declined. `/draft all` does the same for every candidate in the issue, up to 10, one pull request each. A person must still check every claim before merging.
+* **Triage** comments on pull requests from contributors with the facts a reviewer needs: how many entries are added, the stars and age of any linked repository, and whether an affiliation was declared. It is advisory and never closes anything.
 * **Review commands** let a maintainer comment `/reject <reason>` on a pull request, where the reason is `out-of-scope`, `duplicate`, `low-quality`, or `not-yet`. It labels the pull request with the reason, closes it, and deletes its branch. Scout never reports a candidate again once its `scout` pull request is closed.
 
 AI tools may help you draft a contribution, but check every link and claim yourself. Pull requests that look like unreviewed AI output will be closed.

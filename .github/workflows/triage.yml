@@ -1,0 +1,41 @@
+name: Triage
+
+# Comments on a contributor's pull request with the facts a reviewer needs:
+# entries added, stars and age of linked repositories, affiliation disclosure.
+# Advisory only; see scripts/triage.py.
+#
+# pull_request_target gives the job a token that can comment on pull requests
+# from forks. It checks out the base branch only. Never check out or run the
+# pull request's code here.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, synchronize]
+    paths: [README.md]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: triage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Comment on the pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python3 scripts/triage.py "$PR"
