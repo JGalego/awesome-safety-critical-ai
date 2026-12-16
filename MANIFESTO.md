@@ -69,5 +69,3 @@ We are committed to using these principles in every project in order to develop 
 By adhering to this manifesto, we aim to *build a better and safer world* for everyone.
 
 > ♞ *"We are not being replaced - we are being promoted!"* ― Garry Kasparov
-
-![What Makes Us](images/what_makes_us.png)

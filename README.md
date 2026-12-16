@@ -40,7 +40,6 @@ This isn't just another (awesome) list. It's a call to action!
 * [👷🏼 Working Groups](#working-groups)
 * [👾 Miscellaneous](#miscellaneous)
 * [🏁 Meta](#meta)
-* [About Us](#about-us)
 * [Contributions](#contributions)
 * [Contributors](#contributors)
 * [Citation](#citation)
@@ -738,7 +737,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 
 ### Bleeding Edge ⚗️
 
-> **Just a quick note** 📌 This section includes some promising, open-source tools we're currently testing and evaluating at Critical Software. We prioritize minimal, reliable, security-first, `prod`-ready tools with support for local deployment. **If you know better ones, feel free to reach out to one of the maintainers or open a pull request.**
+> **Just a quick note** 📌 This section includes some promising, open-source tools we're currently testing and evaluating. We prioritize minimal, reliable, security-first, `prod`-ready tools with support for local deployment. **If you know better ones, feel free to reach out to one of the maintainers or open a pull request.**
 
 * [`agno-agi/agno`](https://github.com/agno-agi/agno): a lightweight library for building multi-modal agents
 * [`Arize-ai/phoenix`](https://github.com/Arize-ai/phoenix): an open-source AI observability platform designed for experimentation, evaluation, and troubleshooting
@@ -876,26 +875,6 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * [Awesome Safety Critical](https://github.com/stanislaw/awesome-safety-critical): a list of resources about programming practices for writing safety-critical software
 * [Common Weakness Enumeration](https://cwe.mitre.org): discover AI common weaknesses such as improper validation of generative AI output
 * [FDA Draft Guidance on AI](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing): regulatory draft guidance from the US Food & Drug Association, which regulates the development and marketing of Medical Devices in the US (open for comments until April 7th 2025)
-
-## About Us
-
-<small>[🔼 Back to top](#toc)</small>
-
-[Critical Software](https://criticalsoftware.com/en) is a Portuguese company that specializes in safety- and mission-critical software.
-
-Our mission is to **build a better and safer world** by creating safe and reliable solutions for demanding industries like Space, Energy, Banking, Defence and Medical.
-
-We get to work every day with a variety of high-profile companies, such as Airbus, Alstom, BMW, ESA, NASA, Siemens, and Thales.
-
-We build AI systems that make a difference by applying AI where trust and impact matter the most.
-
-Our AI solutions are designed to meet the highest standards of safety, reliability, and ethical responsibility.
-
-If it's true that *"everything fails all the time"*, the stuff we do has to fail *less* often... or **not** at all.
-
-> **Are you ready to begin your Critical adventure?** 🚀 Check out our [open roles](https://careers.criticalsoftware.com/).
-
-![What Makes Us](assets/images/what_makes_us.png)
 
 ## Contributions
 
