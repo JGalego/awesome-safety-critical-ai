@@ -20,6 +20,16 @@ authors:
     family-names: Garrido
 repository-code: >-
   https://github.com/JGalego/awesome-safety-critical-ai
+url: https://awesome.critical-ai.dev
 abstract: >-
-  A curated list of references on the role of AI in critical systems.
+  A curated list of references on the role of AI in safety-, mission- and
+  business-critical systems.
+keywords:
+  - artificial intelligence
+  - safety-critical systems
+  - reliability
+  - assurance
+  - certification
+  - awesome list
 license: MIT
+date-released: 2025-02-17
