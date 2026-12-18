@@ -61,7 +61,7 @@ function sortTable(table, column, th) {
 // ------------------------------------------------------------------ home
 
 // Sections whose lists are prose, not entries.
-const NOT_ENTRIES = new Set(["toc", "introduction", "tldr", "contributions", "contributors", "citation"]);
+const NOT_ENTRIES = new Set(["toc", "introduction", "tldr", "contributions", "citation"]);
 
 function sectionKey(heading) {
   return heading.querySelector("a[id]")?.id || heading.id;

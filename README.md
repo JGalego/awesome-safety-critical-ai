@@ -42,7 +42,6 @@ This isn't just another (awesome) list. It's a call to action!
 * [👾 Miscellaneous](#miscellaneous)
 * [🏁 Meta](#meta)
 * [Contributions](#contributions)
-* [Contributors](#contributors)
 * [Citation](#citation)
 
 ## <a id="introduction"></a>🐇 Introduction
@@ -965,10 +964,6 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 AI is a rapidly developing field and we are extremely open to contributions, whether it be in the form of [issues](https://github.com/JGalego/awesome-safety-critical-ai/issues), [pull requests](https://github.com/JGalego/awesome-safety-critical-ai/pulls) or [discussions](https://github.com/JGalego/awesome-safety-critical-ai/discussions).
 
 For detailed information on how to contribute, please read our **guidelines**.
-
-## Contributors
-
-<small>[🔼 Back to top](#toc)</small>
 
 [![contributors](https://contrib.rocks/image?repo=JGalego/awesome-safety-critical-ai)](https://github.com/JGalego/awesome-safety-critical-ai/graphs/contributors)
 
