@@ -703,6 +703,7 @@ If you're in a hurry or just don't like reading, here's a podcast-style breakdow
 * (Air Street Capital) [State of AI Report 2024](https://www.stateof.ai/)
 * (AVSI) [AFE 87 – Machine Learning](https://avsi.aero/projects/current-projects/cert-of-ml-systems/afe-87-machine-learning/)
 * (CLTC) [The Flight to Safety-Critical AI: Lessons in AI Safety from the Aviation Industry](https://cltc.berkeley.edu/publication/new-report-the-flight-to-safety-critical-ai-lessons-in-ai-safety-from-the-aviation-industry/)
+* (Digital Twin Security, 2026) [DTS Robotics Safety Index](https://digitaltwinsecurity.ai/robotics-safety-index/)
 * (EASA, 2021) [First usable guidance for Level 1 machine learning applications](https://www.easa.europa.eu/en/easa-concept-paper-first-usable-guidance-level-1-machine-learning-applications-proposed-issue-01pdf)
 * (EASA, 2023) [Formal Methods use for Learning Assurance (ForMuLA)](https://www.easa.europa.eu/sites/default/files/dfu/collins_easa_formal_methods_use_for_learning_assurance-formula_public_1.pdf)
 * (EASA & Daedalean, 2024) [Concepts of Design Assurance for Neural Networks (CoDANN)](https://www.easa.europa.eu/en/document-library/general-publications/concepts-design-assurance-neural-networks-codann)
