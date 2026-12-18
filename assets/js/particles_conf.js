@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "width": 1
             },
             "move": {
-                "enable": true,
+                "enable": !matchMedia("(prefers-reduced-motion: reduce)").matches,
                 "speed": 2,
                 "direction": "none",
                 "random": true,

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title and page.title != site.title -%}
+    {%- assign title = page.title | append: " · " | append: site.title -%}
+  {%- else -%}
+    {%- assign title = site.title -%}
+  {%- endif %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/images/ai4sc.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.6.1/github-markdown.css">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/particles.css' | relative_url }}">
+  <style>
+    body { margin: 0; background: #fff; }
+    .markdown-body { box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 45px 16px; }
+    @media (prefers-color-scheme: dark) { body { background: #0d1117; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="markdown-body" data-repo="{{ site.repository }}">
+      {{ content }}
+    </main>
+  </div>
+  <script type="module" src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {%- if page.url == "/" %}
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2/particles.js"></script>
+  <script src="{{ '/assets/js/particles_conf.js' | relative_url }}"></script>
+  {%- endif %}
+</body>
+</html>

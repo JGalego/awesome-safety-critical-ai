@@ -1,18 +1,18 @@
-#particles-js{
-    background-image:url("https://jgalego.github.io/awesome-safety-critical-ai/assets/images/footer.jpg");
-    background-repeat: no-repeat;
-    background-position: 50% 60%;
-    background-size:cover;
-    background-attachment:fixed;
-    display:flex;
-    float:left;
-    vertical-align:bottom;
-    width:100%;
-    min-height:60vh;
+/* The closing banner: particles drifting over the footer picture. */
+#particles-js {
+  position: relative;
+  clear: both;
+  width: 100%;
+  height: 40vh;
+  min-height: 260px;
+  margin-top: 48px;
+  border-radius: var(--sc-radius, 6px);
+  overflow: hidden;
+  background: url("../images/footer.jpg") 50% 60% / cover no-repeat;
 }
 
-#particles-js .particles-js-canvas-el{
-    z-index: 3;
-    width:100%;
-    height:60vh!important
+#particles-js .particles-js-canvas-el {
+  display: block;
+  width: 100%;
+  height: 100% !important;
 }

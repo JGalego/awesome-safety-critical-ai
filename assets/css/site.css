@@ -1,0 +1,293 @@
+/* Styles for the search, sidebar, sortable tables and copy boxes. The page
+   itself is styled by github-markdown-css; these tokens copy its light and
+   dark palettes so that elements outside .markdown-body match. */
+
+:root {
+  --sc-fg: #1f2328;
+  --sc-muted: #636c76;
+  --sc-accent: #0969da;
+  --sc-accent-bg: #ddf4ff;
+  --sc-bg: #ffffff;
+  --sc-bg-muted: #f6f8fa;
+  --sc-border: #d0d7de;
+  --sc-mark: #fff8c5;
+  --sc-syntax-comment: #59636e;
+  --sc-syntax-keyword: #cf222e;
+  --sc-syntax-string: #0a3069;
+  --sc-syntax-constant: #0550ae;
+  --sc-syntax-entity: #6639ba;
+  --sc-syntax-variable: #953800;
+  --sc-radius: 6px;
+  --sc-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sc-fg: #e6edf3;
+    --sc-muted: #8d96a0;
+    --sc-accent: #4493f8;
+    --sc-accent-bg: #388bfd26;
+    --sc-bg: #0d1117;
+    --sc-bg-muted: #161b22;
+    --sc-border: #30363d;
+    --sc-mark: #bb800966;
+    --sc-syntax-comment: #9198a1;
+    --sc-syntax-keyword: #ff7b72;
+    --sc-syntax-string: #a5d6ff;
+    --sc-syntax-constant: #79c0ff;
+    --sc-syntax-entity: #d2a8ff;
+    --sc-syntax-variable: #ffa657;
+  }
+}
+
+.is-filtered-out { display: none !important; }
+
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--sc-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.link-button:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------ page layout */
+
+.sidebar { display: none; }
+
+/* Wide enough for a 260px sidebar beside about 800px of list. */
+@media (min-width: 1100px) {
+  .page.has-sidebar {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 980px);
+    justify-content: center;
+    column-gap: 8px;
+  }
+  .page.has-sidebar .markdown-body { margin: 0; }
+  .page.has-sidebar .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 45px 8px 24px 16px;
+    color: var(--sc-fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  }
+}
+
+.sidebar-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sc-fg);
+  text-decoration: none;
+}
+
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { padding-left: 12px; }
+.toc a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 8px;
+  border-radius: var(--sc-radius);
+  color: var(--sc-fg);
+  text-decoration: none;
+}
+.toc a:hover { background: var(--sc-bg-muted); }
+.toc a[aria-current="true"] { background: var(--sc-accent-bg); color: var(--sc-accent); font-weight: 600; }
+.toc a.empty { opacity: 0.4; }
+.toc .n { color: var(--sc-muted); font-variant-numeric: tabular-nums; }
+
+/* ----------------------------------------------------------------- finder */
+
+.finder { font-size: 14px; }
+.finder-row { display: flex; gap: 8px; align-items: center; }
+.finder-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-bg);
+  color: var(--sc-muted);
+}
+.finder-search:focus-within { border-color: var(--sc-accent); box-shadow: 0 0 0 3px var(--sc-accent-bg); }
+.finder-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--sc-fg);
+  font: inherit;
+}
+.finder-icon { display: flex; }
+/* The sidebar is narrow: the search box gets a row of its own. */
+.finder.in-sidebar .finder-row { flex-wrap: wrap; }
+.finder.in-sidebar .finder-search { flex-basis: 100%; }
+.finder-search kbd {
+  padding: 0 5px;
+  border: 1px solid var(--sc-border);
+  border-radius: 4px;
+  font: 11px/16px var(--sc-mono);
+  color: var(--sc-muted);
+}
+.finder-count {
+  display: block;
+  margin-top: 6px;
+  color: var(--sc-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.finder-count:empty { display: none; }
+.finder-panel { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
+.finder.open .finder-panel { display: flex; }
+.finder-label { margin-bottom: 4px; color: var(--sc-muted); font-size: 12px; font-weight: 600; }
+.finder-clear { align-self: flex-start; font-size: 13px; }
+.finder-toggle {
+  padding: 5px 10px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-bg-muted);
+  color: var(--sc-fg);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip,
+.chips select {
+  padding: 2px 10px;
+  border: 1px solid var(--sc-border);
+  border-radius: 999px;
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--sc-muted); }
+.chip[aria-pressed="true"] { border-color: var(--sc-accent); background: var(--sc-accent); color: #fff; }
+.chip:focus-visible,
+.chips select:focus-visible,
+.finder-toggle:focus-visible,
+.link-button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+/* In the page (narrow screens) the finder sticks to the top. In the sidebar
+   and in the page alike, the filters fold away behind a button. */
+.markdown-body .finder {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -16px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--sc-border);
+  background: var(--sc-bg);
+}
+.markdown-body .finder .finder-panel { display: none; }
+.markdown-body .finder.open .finder-panel { display: flex; max-height: 45vh; overflow-y: auto; }
+
+.finder-empty {
+  padding: 24px;
+  border: 1px dashed var(--sc-border);
+  border-radius: var(--sc-radius);
+  color: var(--sc-muted);
+  text-align: center;
+}
+
+.markdown-body mark.hit { padding: 0 1px; border-radius: 2px; background: var(--sc-mark); color: inherit; }
+
+/* --------------------------------------------------------- sortable tables */
+
+.markdown-body th .sort {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.markdown-body th .sort::after { content: "↕"; font-size: 11px; color: var(--sc-muted); opacity: 0; }
+.markdown-body th:hover .sort::after,
+.markdown-body th .sort:focus-visible::after { opacity: 1; }
+.markdown-body th[aria-sort="ascending"] .sort::after { content: "▲"; color: var(--sc-accent); opacity: 1; }
+.markdown-body th[aria-sort="descending"] .sort::after { content: "▼"; color: var(--sc-accent); opacity: 1; }
+.markdown-body th .sort:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; border-radius: 3px; }
+
+/* ------------------------------------------------------------ entry polish */
+
+.markdown-body li[id^="entry-"] { scroll-margin-top: 80px; }
+.markdown-body li.is-picked {
+  background: var(--sc-mark);
+  border-radius: var(--sc-radius);
+  box-shadow: 0 0 0 4px var(--sc-mark);
+}
+.markdown-body li:has(> a:first-child):hover { background: var(--sc-bg-muted); border-radius: var(--sc-radius); }
+
+/* ----------------------------------------------------------- topic chips */
+
+.chip .n { margin-left: 4px; color: var(--sc-muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: 0.85; }
+.chip[disabled] { opacity: 0.4; cursor: default; }
+
+.finder-dice {
+  padding: 5px 10px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-bg-muted);
+  color: var(--sc-fg);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.finder-dice:hover { border-color: var(--sc-muted); }
+.finder-dice:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ copy boxes */
+
+.markdown-body .copybox { position: relative; margin: 0 0 16px; }
+.markdown-body .copybox pre { margin: 0; padding-right: 72px; }
+.markdown-body .copybox button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  padding: 2px 10px;
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.markdown-body .copybox button:hover { border-color: var(--sc-accent); color: var(--sc-accent); }
+.markdown-body .copybox button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .markdown-body .copybox button { min-height: 36px; padding: 0 14px; }
+}
+
+/* ---------------------------------------------------------- sidebar extras */
+
+.sidebar-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.sidebar-links a { color: var(--sc-muted); text-decoration: none; }
+.sidebar-links a:hover { color: var(--sc-accent); text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .markdown-body li.is-picked { animation: picked 0.6s ease-out; }
+  @keyframes picked { from { box-shadow: 0 0 0 14px transparent; } to { box-shadow: 0 0 0 4px var(--sc-mark); } }
+}

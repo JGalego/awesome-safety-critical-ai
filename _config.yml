@@ -1,16 +1,32 @@
-theme: jekyll-theme-cayman
-plugins:
-  - jekyll-relative-links
-title: awesome.critical-ai.dev
+title: Awesome Safety-Critical AI
 description: When the stakes are high, intelligence is only half the equation - reliability is the other!
-site:
-  url: https://awesome.critical-ai.dev/
+repository: JGalego/awesome-safety-critical-ai
+url: https://awesome.critical-ai.dev
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+plugins:
+  - jekyll-readme-index
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
 relative_links:
   enabled: true
   collections: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
 include:
   - CITATION.cff
   - CONTRIBUTING
   - README.md
   - LICENSE
   - PULL_REQUEST_TEMPLATE.md
+exclude:
+  - scripts
+  - Gemfile
+  - Gemfile.lock
