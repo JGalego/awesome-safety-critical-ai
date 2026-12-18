@@ -12,3 +12,7 @@ ignorePatterns:
   - pattern: "^https://home.mlops.community.*"
   # Images
   - pattern: "^images/.*"
+  # Archived copies don't change, and archive.org rate-limits CI
+  - pattern: "^https://web.archive.org/web/.*"
+  # Up, but times out from GitHub's runners
+  - pattern: "^https://www.gesetze-im-internet.de/.*"

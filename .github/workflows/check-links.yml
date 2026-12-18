@@ -1,25 +1,89 @@
-# .github/workflows/check-links.yml
-
 name: Check Markdown links
+
+# Pull requests fail only for broken links on the lines they add.
+# Link rot elsewhere is found by the monthly run, which keeps one issue up to date.
 
 on:
   workflow_dispatch:
-  push:
   pull_request:
   schedule:
     # Check on the first day of each month
     - cron: "0 0 1 * *"
 
+permissions:
+  contents: read
+
 jobs:
-  markdown-link-check:
-    name: runner / linkspector
+  added-links:
+    name: links added by this pull request
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: 📂 Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: 🧶 Run linkspector
         uses: umbrelladocs/action-linkspector@v1
         with:
           config_file: .github/linters/.linkspector.yml
-          fail_on_error: false
-          filter_mode: nofilter
+          filter_mode: added
+          fail_level: error
+
+  all-links:
+    name: all links
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: 📂 Checkout
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 📦 Install linkspector
+        run: |
+          # Chromium's sandbox needs unprivileged user namespaces
+          echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          npm install -g @umbrelladocs/linkspector@0.5.6
+      - name: 🧶 Check links and update the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          code=0
+          linkspector check -c .github/linters/.linkspector.yml -j > report.json || code=$?
+
+          if ! jq -e '.diagnostics | type == "array"' report.json > /dev/null; then
+            echo "::error::linkspector did not produce a report (exit code $code)"
+            exit 1
+          fi
+          list=$(jq -r '.diagnostics[] | "- `\(.location.path):\(.location.range.start.line)` \(.message)"' report.json)
+          if [ -z "$list" ] && [ "$code" -ne 0 ]; then
+            echo "::error::linkspector exited with code $code but reported no links"
+            exit 1
+          fi
+
+          title="Broken links"
+          issue=$(gh issue list --state open --author "app/github-actions" --json number,title \
+            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+
+          if [ -n "$list" ]; then
+            printf 'The link checker could not reach these ([run](%s)):\n\n%s\n' "$RUN_URL" "$list" > body.md
+            cat body.md
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file body.md
+            else
+              gh issue create --title "$title" --body-file body.md
+            fi
+          else
+            echo "No broken links."
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "All links were reachable in [this run]($RUN_URL)."
+            fi
+          fi
