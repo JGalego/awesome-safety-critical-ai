@@ -239,10 +239,12 @@ def from_github(days: int, token: str) -> list[Candidate]:
     # Brand-new repositories with no stars are almost all noise, so ask for
     # the 100 stars CONTRIBUTING requires and give projects a year to earn them.
     created = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%d")
+    # CONTRIBUTING also requires repositories to be at least 6 months old.
+    oldest = (datetime.now(timezone.utc) - timedelta(days=183)).strftime("%Y-%m-%d")
     pushed = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
     found: dict[str, Candidate] = {}
     for query in GITHUB_QUERIES:
-        q = urllib.parse.quote(f"{query} pushed:>={pushed} created:>={created} stars:>=100 fork:false")
+        q = urllib.parse.quote(f"{query} pushed:>={pushed} created:{created}..{oldest} stars:>=100 fork:false")
         data = github_get(f"/search/repositories?q={q}&sort=updated&per_page=20", token)
         for repo in (data or {}).get("items", []):
             if repo.get("archived"):
