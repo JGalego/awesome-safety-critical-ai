@@ -7,6 +7,8 @@
 // list item below the table of contents is an entry, its year comes from the
 // "(Author, 2024)" prefix, and its topics come from keywords in its text.
 
+import { addSteps, enhanceIntro } from "./intro.js";
+
 const main = document.querySelector("main.markdown-body");
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -162,7 +164,10 @@ function readState() {
 }
 
 function writeState(state) {
-  const params = new URLSearchParams();
+  // Keep the parameters that belong to other parts of the page, such as the
+  // industry filter of the Introduction.
+  const params = new URLSearchParams(location.search);
+  for (const name of ["q", "t", "since"]) params.delete(name);
   if (state.q) params.set("q", state.q);
   if (state.topics.size) params.set("t", [...state.topics].join(","));
   if (state.since) params.set("since", state.since);
@@ -482,6 +487,7 @@ function buildSidebar(root, contents, list) {
     link.append(label, element("span", { class: "n" }));
     links.set(heading, link);
   }
+  addSteps(root, links);
   const finderSlot = element("div", { class: "sidebar-finder" });
   const github = main.dataset.repo;
   const sidebar = element(
@@ -513,9 +519,12 @@ function buildSidebar(root, contents, list) {
       if (heading.getBoundingClientRect().top < 120) current = heading;
       else break;
     }
+    const at = headings.indexOf(current);
     for (const [heading, link] of links) {
       if (heading === current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
+      // A step is done once the reader is past it.
+      if (link.classList.contains("step")) link.toggleAttribute("data-done", at > -1 && headings.indexOf(heading) < at);
     }
     const active = current && links.get(current);
     if (active && getComputedStyle(sidebar).display !== "none") {
@@ -572,6 +581,7 @@ function setUpCopyBoxes(root) {
 if (main) {
   setUpCopyBoxes(main);
   makeTablesSortable(main);
+  enhanceIntro(main);
   const toc = main.querySelector("a#toc");
   const contents = toc?.closest("h2");
   if (contents) setUpHome(main, contents, contents.nextElementSibling);

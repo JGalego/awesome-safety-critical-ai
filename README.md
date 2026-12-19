@@ -63,7 +63,7 @@ These systems are expected to operate with exceptionally high levels of safety, 
 
 They're the kind of systems we rarely think about... until something goes terribly wrong 🫣
 
-<img src="assets/images/therac25.png" height="80px"/> <img src="assets/images/lufthansa2904.jpg" height="80px"/> <img src="assets/images/mars_climate_orbiter.jpg" height="80px"/> <img src="assets/images/patriot_missile_failure.jpg" height="80px"/> <img src="assets/images/knight_capital_loss.jpg" height="80px"/> <img src="assets/images/toyota_unintended_acceleration.png" height="80px"/>
+<img src="assets/images/therac25.png" height="80px" alt="Therac-25"/> <img src="assets/images/lufthansa2904.jpg" height="80px" alt="Lufthansa Flight 2904"/> <img src="assets/images/mars_climate_orbiter.jpg" height="80px" alt="Mars Climate Orbiter"/> <img src="assets/images/patriot_missile_failure.jpg" height="80px" alt="Patriot missile failure"/> <img src="assets/images/knight_capital_loss.jpg" height="80px" alt="Knight Capital"/> <img src="assets/images/toyota_unintended_acceleration.png" height="80px" alt="Toyota unintended acceleration"/> <img src="assets/images/t_mobile_sidekick_data_loss.jpg" height="80px" alt="T-Mobile Sidekick"/> <img src="assets/images/ariane_501_explosion.jpg" height="80px" alt="Ariane Flight V88"/> <img src="assets/images/f22_hickam_2007.jpg" height="80px" alt="F-22 Raptor"/> <img src="assets/images/heartbleed_xkcd.png" height="80px" alt="Heartbleed"/>
 
 | **Incident**                   | **Year**  | **Description**                                                                 | **Root Cause**                                                                 | **Industry Vertical**         | **References** |
 |--------------------------------|-----------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------|----------------|
@@ -80,7 +80,7 @@ They're the kind of systems we rarely think about... until something goes terrib
 
 When the stakes are this high, conventional software engineering practices must be complemented by rigorous verification, validation and certification processes that are designed to ensure system integrity.
 
-<img src="assets/images/v_model.png" height="200px"/>
+<img src="assets/images/v_model.png" height="200px" alt="The V-model: the verification phase on the left (requirement gathering, system analysis, software design, module design) and the validation phase on the right (unit, integration, system and acceptance testing), joined at coding"/>
 
 **Critical systems don't forgive shortcuts**. Only engineering rigour stands between order and disaster.
 
@@ -118,7 +118,7 @@ Let's briefly recap some of the most important...
 
 #### 1. Models can and will make mistakes
 
-<img src="assets/images/broken_dish.jpg" height="100px"  width="20%"/>
+<img src="assets/images/broken_dish.jpg" height="100px"  width="20%" alt="A broken blue plate"/>
 
 Better models may make fewer mistakes, but mistakes are generally *unavoidable*.
 
@@ -128,19 +128,23 @@ Working with AI means accepting this uncertainty and designing systems that can 
 
 #### 2. Mistakes can be strange and unpredictable
 
-<img src="assets/images/jackie_chan_confused.jpg" height="100px" width="20%"/>
+<img src="assets/images/jackie_chan_confused.jpg" height="100px" width="20%" alt="A confused Jackie Chan"/>
 
 AI doesn't always fail in ways that make sense to us.
 
 It might [misclassify a stop sign with a sticker as a speed limit sign](https://spectrum.ieee.org/slight-street-sign-modifications-can-fool-machine-learning-algorithms) or [switch treatment recommendations based on the user's language](https://www.newscientist.com/article/2486372-typos-and-slang-spur-ai-to-discourage-seeking-medical-care/).
 
+<img src="assets/images/stop_signs.jpg" height="140px" alt="Stop signs altered with small stickers, shown from several angles and distances"/>
+
 Unlike traditional software, which follows explicit rules, AI learns from data and generalises. 
 
 Generalization allows models to make predictions beyond what they've seen so far, but it's ultimately imperfect because the real world is messy, ever-changing, and rarely fits nicely into learned patterns.
 
+<img src="assets/images/noisy_school_bus.png" height="100px" alt="A school bus plus imperceptible noise equals an image the model labels an ostrich"/>
+
 #### 3. Model outputs are often probabilitic
 
-<img src="assets/images/determinism.jpg" height="100px"  width="20%"/>
+<img src="assets/images/determinism.jpg" height="100px"  width="20%" alt="A chain of dominoes toppling in a spiral"/>
 
 Traditional software is predictable: identical inputs yield identical outputs.
 
@@ -156,11 +160,13 @@ Moreover, models trained on similar datasets often converge to similar represent
 
 #### 4. Data and models can change over time
 
-<img src="assets/images/time_changes.jpg" height="100px"  width="20%"/>
+<img src="assets/images/time_changes.jpg" height="100px"  width="20%" alt="An hourglass standing on pebbles"/>
 
 Data and models are not static things. They'll evolve continuously due to changes in the environment, user behavior, hardware, regulations and more.
 
 Imagine you're building a supervised learning system to [detect early signs of pneumonia in chest X-rays](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia).
+
+<img src="assets/images/chest_xray_pneumonia.png" height="140px" alt="Chest X-rays from different scanners and patients"/>
 
 Over time, several factors can cause both the data and the model to evolve:
 
@@ -178,7 +184,7 @@ By proactively addressing data and model drift, automating model updates and def
 
 #### 5. Zero-error performance is expensive and often impossible
 
-<img src="assets/images/mirage.jpg" height="100px" width="20%"/>
+<img src="assets/images/mirage.jpg" height="100px" width="20%" alt="A mirage on a desert highway"/>
 
 Here's an uncomfortable truth: **no AI system will ever be perfect**.
 
@@ -204,7 +210,7 @@ The goal isn't to eliminate failure - it's to make failure *safe*, *detectable*,
 
 #### The Bottom Line
 
-<img src="assets/images/obstacle.jpg" height="100px" width="20%"/>
+<img src="assets/images/obstacle.jpg" height="100px" width="20%" alt="A person pushing against a huge balanced boulder"/>
 
 The challenges we've outlined aren't insurmountable obstacles; they're design constraints that demand respect, discipline, and *thoughtful* engineering. Each limitation - from unpredictable failures to shifting data landscapes - represents an opportunity to build more robust, transparent, and trustworthy systems.
 
