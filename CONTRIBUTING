@@ -32,6 +32,7 @@ A few workflows help the maintainers. None of them changes the list on its own.
 * **Draft** runs when a maintainer comments `/draft <url>` on a scout issue. It drafts one entry (an article from arXiv, a tool from GitHub, or a blog post), checks it against the rules above, and opens a pull request with only that line added, or comments with the reason it declined. `/draft all` does the same for every candidate in the issue, up to 10, one pull request each. A person must still check every claim before merging.
 * **Triage** comments on pull requests from contributors with the facts a reviewer needs: how many entries are added, the stars and age of any linked repository, and whether an affiliation was declared. It is advisory and never closes anything.
 * **Review commands** let a maintainer comment `/reject <reason>` on a pull request, where the reason is `out-of-scope`, `duplicate`, `low-quality`, or `not-yet`. It labels the pull request with the reason, closes it, and deletes its branch. Scout never reports a candidate again once its `scout` pull request is closed.
+* **Pages** publishes the site on every push to `main`. It first writes `llms.txt` and `llms-full.txt` from the README and the manifesto, an index and a full copy of the list for language models, as [llmstxt.org](https://llmstxt.org) describes.
 
 AI tools may help you draft a contribution, but check every link and claim yourself. Pull requests that look like unreviewed AI output will be closed.
 

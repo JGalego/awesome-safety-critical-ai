@@ -2,3 +2,6 @@ _site
 Gemfile
 Gemfile.lock
 __pycache__/
+# Built by the Pages workflow from the README and the manifesto
+llms.txt
+llms-full.txt

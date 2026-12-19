@@ -19,6 +19,9 @@ fi
 export BUNDLE_GEMFILE="$cache/Gemfile" BUNDLE_PATH="$cache/gems"
 bundle check >/dev/null 2>&1 || bundle install
 
+# The Pages workflow builds these before Jekyll runs. They are not committed.
+python3 "$repo/scripts/llms_txt.py" --index "$repo/llms.txt" --full "$repo/llms-full.txt"
+
 exec bundle exec jekyll serve \
   --source "$repo" --destination "$cache/_site" \
   --host 127.0.0.1 --port 4000 --open-url "$@"
